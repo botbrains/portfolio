@@ -32,6 +32,10 @@ test.describe("public portfolio", () => {
     const frame = page.locator("iframe");
     await expect(frame).toHaveCount(1);
     await expect(frame).toHaveAttribute("sandbox", "allow-scripts");
+    const playground = page.frameLocator("iframe");
+    await expect(playground.getByRole("button", { name: "Run check" })).toBeVisible();
+    await playground.getByRole("button", { name: "Run check" }).click();
+    await expect(playground.locator("#out")).toContainText("Matches:");
   });
 
   test("recruiter view is noindex and offers downloads", async ({ page }) => {
