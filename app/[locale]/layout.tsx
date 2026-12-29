@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { NextIntlClientProvider } from "next-intl";
 import "@/app/globals.css";
 import type { Locale } from "@/content/types";
 import { getMessages, isLocale } from "@/lib/i18n";
 import { siteUrl } from "@/lib/utils";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { IntlProvider } from "@/components/intl-provider";
 
 export async function generateMetadata({
   params,
@@ -58,7 +58,7 @@ export default async function LocaleLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-screen bg-paper font-sans text-ink antialiased">
-        <NextIntlClientProvider locale={locale} messages={getMessages(locale)}>
+        <IntlProvider locale={locale} messages={getMessages(locale) as unknown as Record<string, unknown>}>
           <a
             href="#main"
             className="sr-only z-50 rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-paper focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
@@ -70,7 +70,7 @@ export default async function LocaleLayout({
             {children}
           </main>
           <SiteFooter locale={locale} />
-        </NextIntlClientProvider>
+        </IntlProvider>
       </body>
     </html>
   );
