@@ -70,6 +70,7 @@
     "demo": "Demostración",
     "launchDemo": "Abrir demostración en vivo",
     "demoLoading": "Cargando la demostración…",
+    "demoReady": "Demostración en vivo",
     "demoIframeNote": "Se carga bajo demanda desde un origen permitido en un marco aislado. La demostración se ejecuta en su propio sitio.",
     "demoLinkNote": "Este proyecto no tiene una demostración en iframe. Sigue el enlace para ver el repositorio o el sitio en funcionamiento.",
     "openDemo": "Abrir proyecto",

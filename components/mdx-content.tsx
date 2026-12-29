@@ -53,7 +53,8 @@ export function getMdxComponents(locale: Locale) {
     Playground: (props: {
       title: string;
       language?: string;
-      code: string;
+      code?: string;
+      codeId?: string;
     }) => <Playground {...props} locale={locale} />,
     pre: (props: ComponentProps<typeof CopyablePre>) => (
       <CopyablePre {...props} locale={locale} />

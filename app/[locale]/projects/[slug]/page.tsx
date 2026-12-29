@@ -187,6 +187,7 @@ export default async function ProjectPage({
             eyebrow={t(locale, "projects.demo")}
             launchLabel={t(locale, "projects.launchDemo")}
             loadingLabel={t(locale, "projects.demoLoading")}
+            readyLabel={t(locale, "projects.demoReady")}
             note={t(locale, "projects.demoIframeNote")}
             externalLabel={t(locale, "projects.openDemo")}
           />

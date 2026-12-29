@@ -68,7 +68,7 @@ function LocalePostFields({
         </AdminField>
         <AdminField
           label="MDX body"
-          hint="Allowed components: <Callout title='…'>…</Callout>, <Figure src alt caption />, <Playground title language code />. Code fences use Shiki."
+          hint="Allowed components: <Callout title='…'>…</Callout>, <Figure src alt caption />, <Playground title language codeId /> (common bundled demos) or code for inline HTML. Code fences use Shiki."
         >
           <AdminTextarea
             name={`${locale}_bodyMdx`}

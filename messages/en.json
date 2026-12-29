@@ -70,6 +70,7 @@
     "demo": "Demo",
     "launchDemo": "Launch live demo",
     "demoLoading": "Loading the demo…",
+    "demoReady": "Demo is live",
     "demoIframeNote": "Loaded on demand from an allowlisted origin in a sandboxed frame. The demo runs on its own site.",
     "demoLinkNote": "This project has no live iframe demo. Follow the link for the repository or the working site.",
     "openDemo": "Open project",

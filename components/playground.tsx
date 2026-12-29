@@ -3,19 +3,31 @@
 import { useState } from "react";
 import { Play, RotateCcw } from "lucide-react";
 import type { Locale } from "@/content/types";
+import { playgrounds } from "@/content/playgrounds";
 
 export function Playground({
   title,
   language = "html",
   code,
+  codeId,
   locale = "en",
 }: {
   title: string;
   language?: string;
-  code: string;
+  code?: string;
+  codeId?: string;
   locale?: Locale;
 }) {
   const [running, setRunning] = useState(false);
+  const [runId, setRunId] = useState(0);
+  const resolvedCode = codeId ? (playgrounds[codeId] ?? "") : (code ?? "");
+  function run() {
+    if (!running) {
+      setRunning(true);
+      return;
+    }
+    setRunId((value) => value + 1);
+  }
   const labels =
     locale === "es"
       ? {
@@ -41,7 +53,7 @@ export function Playground({
         </div>
         <button
           type="button"
-          onClick={() => setRunning((value) => !value)}
+          onClick={run}
           className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-bold text-accent-ink transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           data-track="demo_open"
           data-track-label={title}
@@ -56,8 +68,9 @@ export function Playground({
       </div>
       {running ? (
         <iframe
+          key={runId}
           title={`${labels.sandbox}: ${title}`}
-          srcDoc={code}
+          srcDoc={resolvedCode}
           sandbox="allow-scripts"
           referrerPolicy="no-referrer"
           className="h-[280px] w-full border-0 bg-[#0f172a]"
@@ -72,7 +85,7 @@ export function Playground({
           {labels.code}
         </summary>
         <pre className="mt-3 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-xs leading-5 text-slate-100">
-          <code data-language={language}>{code}</code>
+          <code data-language={language}>{resolvedCode}</code>
         </pre>
       </details>
     </div>

@@ -1,24 +1,5 @@
 import type { PostSeed } from "./types";
 
-const bilingualPlayground = {
-  title: "Regex probe — click to run",
-  code: `<!doctype html>
-<html>
-<body style="font-family: system-ui, sans-serif; padding: 20px; background: #0f172a; color: #e2e8f0">
-  <p style="margin-top:0;color:#94a3b8">A tiny, sandboxed example.</p>
-  <button id="run" style="background:#5eead4;border:0;border-radius:999px;padding:10px 16px;font-weight:700">Run check</button>
-  <pre id="out" style="margin-top:16px;white-space:pre-wrap">Ready.</pre>
-  <script>
-    const input = "Donovan Roberts works in Louisville, Kentucky.";
-    const pattern = /\\\\b[A-Z][a-z]+\\\\b/g;
-    document.getElementById("run").onclick = () => {
-      document.getElementById("out").textContent = "Matches: " + input.match(pattern).join(" · ");
-    };
-  </script>
-</body>
-</html>`,
-};
-
 export const posts: PostSeed[] = [
   {
     slug: "what-enterprise-support-taught-me-about-shipping-software",
@@ -147,7 +128,7 @@ console.log(matches);
 
 Press the button to run a self-contained version in an iframe.
 
-<Playground title="${bilingualPlayground.title}" language="html" code={\`${bilingualPlayground.code}\`} />
+<Playground title="Regex probe — click to run" language="html" codeId="regex-probe" />
 
 <Callout title="Why not run visitors' code on the server?">
 A blog does not need a remote code execution service. A sandboxed browser frame gives readers the same feedback without adding a server-side interpreter, a queue, or a new attack surface.
@@ -193,7 +174,7 @@ console.log(matches);
 
 Pulsa el botón para ejecutar una versión autocontenida en un iframe.
 
-<Playground title="${bilingualPlayground.title}" language="html" code={\`${bilingualPlayground.code}\`} />
+<Playground title="Regex probe — click to run" language="html" codeId="regex-probe" />
 
 <Callout title="¿Por qué no ejecutar el código de los visitantes en el servidor?">
 Un blog no necesita un servicio de ejecución remota de código. Un marco aislado del navegador da la misma respuesta sin añadir un intérprete en el servidor, una cola ni una nueva superficie de ataque.

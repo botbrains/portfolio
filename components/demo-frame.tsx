@@ -9,6 +9,7 @@ export function DemoFrame({
   eyebrow,
   launchLabel,
   loadingLabel,
+  readyLabel,
   note,
   externalLabel,
 }: {
@@ -17,9 +18,11 @@ export function DemoFrame({
   eyebrow: string;
   launchLabel: string;
   loadingLabel: string;
+  readyLabel: string;
   note: string;
   externalLabel: string;
 }) {
+  const [requested, setRequested] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
   return (
@@ -34,13 +37,14 @@ export function DemoFrame({
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={() => setLoaded(true)}
-            className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-bold text-accent-ink transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            onClick={() => setRequested(true)}
+            disabled={loaded}
+            className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-bold text-accent-ink transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-default disabled:opacity-80"
             data-track="demo_open"
             data-track-label={title}
           >
             <Play className="h-4 w-4" aria-hidden />
-            {loaded ? loadingLabel : launchLabel}
+            {loaded ? readyLabel : requested ? loadingLabel : launchLabel}
           </button>
           <a
             href={src}
@@ -56,10 +60,11 @@ export function DemoFrame({
         </div>
       </div>
       <div className="relative aspect-[16/10] w-full bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950">
-        {loaded ? (
+        {requested ? (
           <iframe
             src={src}
             title={title}
+            onLoad={() => setLoaded(true)}
             sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
             referrerPolicy="strict-origin-when-cross-origin"
             loading="lazy"
