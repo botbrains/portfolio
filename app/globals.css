@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: 248 246 241;
+  --ink: 20 24 31;
+  --muted: 86 94 108;
+  --line: 214 210 200;
+  --accent: 13 116 111;
+  --accent-ink: 255 255 255;
+  --panel: 255 253 249;
+  color-scheme: light;
+}
+
+.dark {
+  --paper: 12 15 21;
+  --ink: 236 238 242;
+  --muted: 154 164 180;
+  --line: 48 55 68;
+  --accent: 94 234 212;
+  --accent-ink: 8 24 24;
+  --panel: 20 24 33;
+  color-scheme: dark;
+}
+
+* {
+  border-color: rgb(var(--line));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: rgb(var(--paper));
+  color: rgb(var(--ink));
+}
+
+::selection {
+  background: rgb(var(--accent) / 0.25);
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 3px;
+}
+
+.prose-portfolio {
+  max-width: 72ch;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: rgb(var(--ink));
+}
+
+.prose-portfolio > * + * {
+  margin-top: 1.35em;
+}
+
+.prose-portfolio h2 {
+  margin-top: 2.4em;
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  font-size: 1.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.prose-portfolio h3 {
+  margin-top: 2em;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.prose-portfolio p,
+.prose-portfolio li {
+  color: rgb(var(--ink) / 0.9);
+}
+
+.prose-portfolio ul,
+.prose-portfolio ol {
+  padding-left: 1.4rem;
+}
+
+.prose-portfolio ul {
+  list-style: disc;
+}
+
+.prose-portfolio ol {
+  list-style: decimal;
+}
+
+.prose-portfolio li + li {
+  margin-top: 0.55em;
+}
+
+.prose-portfolio strong {
+  font-weight: 700;
+  color: rgb(var(--ink));
+}
+
+.prose-portfolio blockquote {
+  border-left: 3px solid rgb(var(--accent));
+  padding-left: 1.25rem;
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  font-size: 1.3rem;
+  line-height: 1.55;
+}
+
+.prose-portfolio code:not(pre code) {
+  border: 1px solid rgb(var(--line));
+  background: rgb(var(--panel));
+  border-radius: 0.35rem;
+  padding: 0.12rem 0.35rem;
+  font-size: 0.88em;
+}
+
+.prose-portfolio pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.prose-portfolio pre code {
+  display: grid;
+  background: transparent;
+}
+
+.prose-portfolio figure[data-rehype-pretty-code-figure] {
+  margin: 0;
+}
+
+.prose-portfolio [data-highlighted-line] {
+  background: rgb(255 255 255 / 0.06);
+  border-left: 2px solid rgb(94 234 212);
+  padding-left: 0.75rem;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  a {
+    color: black !important;
+    text-decoration: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

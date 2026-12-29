@@ -1,0 +1,80 @@
+"use client";
+
+import { useState } from "react";
+import { Play, RotateCcw } from "lucide-react";
+import type { Locale } from "@/content/types";
+
+export function Playground({
+  title,
+  language = "html",
+  code,
+  locale = "en",
+}: {
+  title: string;
+  language?: string;
+  code: string;
+  locale?: Locale;
+}) {
+  const [running, setRunning] = useState(false);
+  const labels =
+    locale === "es"
+      ? {
+          run: "Ejecutar ejemplo",
+          rerun: "Reiniciar",
+          hint: "Se ejecuta en un marco aislado. No puede acceder a esta página.",
+          code: "Ver código",
+          sandbox: "Playground de código aislado",
+        }
+      : {
+          run: "Run example",
+          rerun: "Restart",
+          hint: "Runs in a sandboxed frame. It cannot access this page.",
+          code: "View code",
+          sandbox: "Sandboxed code playground",
+        };
+  return (
+    <div className="not-prose my-8 overflow-hidden rounded-3xl border border-line bg-panel">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
+        <div>
+          <p className="text-sm font-semibold text-ink">{title}</p>
+          <p className="mt-0.5 text-xs text-muted">{labels.hint}</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setRunning((value) => !value)}
+          className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-bold text-accent-ink transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          data-track="demo_open"
+          data-track-label={title}
+        >
+          {running ? (
+            <RotateCcw className="h-4 w-4" aria-hidden />
+          ) : (
+            <Play className="h-4 w-4" aria-hidden />
+          )}
+          {running ? labels.rerun : labels.run}
+        </button>
+      </div>
+      {running ? (
+        <iframe
+          title={`${labels.sandbox}: ${title}`}
+          srcDoc={code}
+          sandbox="allow-scripts"
+          referrerPolicy="no-referrer"
+          className="h-[280px] w-full border-0 bg-[#0f172a]"
+        />
+      ) : (
+        <div className="flex h-[180px] items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-6 text-center text-sm text-slate-300">
+          {labels.hint}
+        </div>
+      )}
+      <details className="border-t border-line px-5 py-3">
+        <summary className="cursor-pointer text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+          {labels.code}
+        </summary>
+        <pre className="mt-3 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-xs leading-5 text-slate-100">
+          <code data-language={language}>{code}</code>
+        </pre>
+      </details>
+    </div>
+  );
+}

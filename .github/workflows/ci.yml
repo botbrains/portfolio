@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://portfolio:portfolio@127.0.0.1:5432/portfolio
+      DIRECT_URL: postgresql://portfolio:portfolio@127.0.0.1:5432/portfolio
+      NEXT_PUBLIC_SITE_URL: https://portfolio.one4.dev
+      ANALYTICS_SALT: ci-only-salt-change-in-production
+      HERO_EXPERIMENT_ENABLED: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install --no-audit --no-fund
+      - run: npx prisma generate
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  e2e:
+    runs-on: ubuntu-latest
+    needs: verify
+    env:
+      NEXT_PUBLIC_SITE_URL: https://portfolio.one4.dev
+      ANALYTICS_SALT: ci-only-salt-change-in-production
+      HERO_EXPERIMENT_ENABLED: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+        env:
+          DATABASE_URL: postgresql://build:build@127.0.0.1:5432/portfolio
+          DIRECT_URL: postgresql://build:build@127.0.0.1:5432/portfolio
+      - run: npm run test:e2e
