@@ -10,6 +10,7 @@ export function CopyablePre({
   ...props
 }: HTMLAttributes<HTMLPreElement> & { node?: unknown; locale?: "en" | "es" }) {
   const ref = useRef<HTMLPreElement>(null);
+  void _node;
   const [copied, setCopied] = useState(false);
   const labels =
     locale === "es"

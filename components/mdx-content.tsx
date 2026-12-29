@@ -64,6 +64,7 @@ export function getMdxComponents(locale: Locale) {
       node: _node,
       ...rest
     }: AnchorHTMLAttributes<HTMLAnchorElement> & { node?: unknown }) => {
+      void _node;
       const external = Boolean(href && /^https?:\/\//.test(href));
       return (
         <a
