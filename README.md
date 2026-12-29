@@ -86,16 +86,25 @@ npm run test:e2e
 
 After deployment, also verify the custom domain, GitHub OAuth callback, cron runs, Search Console/Bing verification, sitemap submission, and real PDF/CSV downloads. Lighthouse targets are 95+ in each category on home, project, blog, and recruiter pages, with mobile LCP under 2 seconds, CLS under 0.05, and INP under 200 ms.
 
-## Deployment notes
+## Deploy with GitHub + Vercel
 
-- Create a separate Neon database and Vercel project. Do not reuse one4.dev’s database.
-- Attach `portfolio.one4.dev` in Vercel and add the DNS record in the one4.dev DNS account.
-- Set all environment variables in Vercel. Run `npm run db:migrate` (Prisma `db push`) and `npm run db:seed` against the production database.
-- GitHub OAuth callback: `https://portfolio.one4.dev/api/auth/callback/github`.
-- Vercel Cron schedules are declared in `vercel.json`.
-- A top-level `Dockerfile` builds the Next.js standalone server for container previews (port 8080, `$PORT`, `0.0.0.0`). It runs with bundled seed content when no database is configured at runtime; connect Neon for editing, analytics, and sync.
-- There is no lockfile in this initial repository, so container and CI installs use `npm install` rather than `npm ci`. Commit a lockfile after the first install to pin dependency resolution.
-- The repository is intended to be public as part of the work sample. Review the resume/contact policy and Spanish copy before launch.
+Vercel builds this Next.js app directly from GitHub. No Docker image or container host is needed.
+
+1. Create a GitHub repository under `botbrains` (for example `portfolio`) and push this project’s `main` branch. In the app, commit from the bar above the message field, then push from Files → branch → Push.
+2. In Vercel, choose **Add New → Project** and import the GitHub repository. Use the **Next.js** framework preset, root directory `.`, and build command `npm run build` (it runs `prisma generate && next build`). Node 22 is selected by `.nvmrc` and `engines`.
+3. Create a Neon Postgres database (Vercel Marketplace or Neon directly). In Vercel → Project → Settings → Environment Variables, add the variables from `.env.example` for Production, Preview, and Development. At minimum: `NEXT_PUBLIC_SITE_URL`, `DATABASE_URL`, `DIRECT_URL`, `AUTH_SECRET`, `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`, `ADMIN_GITHUB_IDS`, `CRON_SECRET`, and `ANALYTICS_SALT`. Set these before the first build so `prisma generate` and the app have them.
+4. Prepare the database against the production Neon URL:
+   - From a terminal: `npm run db:migrate` then `npm run db:seed`.
+   - Without a terminal: add repository Actions secrets `DATABASE_URL` and `DIRECT_URL`, open **Actions → Prepare database → Run workflow**, and run it once. The workflow runs `prisma db push` and the seed script. Re-running the seed updates seed records and resets skill evidence, so run it before making admin edits.
+5. Deploy from Vercel. Every push to `main` becomes a production deployment; branches and pull requests get preview deployments.
+6. In Vercel → Project → Settings → Domains, add `portfolio.one4.dev` and create the DNS record in the one4.dev DNS account. Keep `NEXT_PUBLIC_SITE_URL=https://portfolio.one4.dev` and redeploy after changing it.
+7. Create a GitHub OAuth App with callback URL `https://portfolio.one4.dev/api/auth/callback/github`, then put its client ID and secret in `AUTH_GITHUB_ID` / `AUTH_GITHUB_SECRET`. Admin sign-in uses the production callback; preview deployments can still render the public site and setup screen.
+8. Vercel picks up the daily cron jobs from `vercel.json` automatically. Confirm `CRON_SECRET` is set in Vercel.
+9. After deployment, verify the domain, OAuth callback, cron runs, Search Console/Bing verification, sitemap submission, and real PDF/CSV downloads.
+
+There is no lockfile in this initial repository, so Vercel and CI installs use `npm install`. Commit `package-lock.json` after the first local install to pin dependency resolution. Without a database configured, Vercel still serves the public site from the bundled seed content, but admin editing, analytics, and GitHub sync stay read-only until Neon is connected.
+
+The repository is intended to be public as part of the work sample. Review the resume/contact policy and Spanish copy before launching.
 
 ## Known constraints
 
