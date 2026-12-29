@@ -131,7 +131,7 @@ export function probabilityBBeatsA(
           (aBeta - 1) * Math.log(Math.max(1 - p, 1e-12)),
       );
     const weight = i === 0 || i === steps ? 0.5 : i % 2 === 1 ? 4 : 2;
-    sum += weight * aDensity * betaCdf(p, bAlpha, bBeta);
+    sum += weight * aDensity * (1 - betaCdf(p, bAlpha, bBeta));
   }
   return Math.min(1, Math.max(0, (sum * width) / 3));
 }
