@@ -73,7 +73,7 @@ export default async function PostPage({
       />
       <Link
         href={localizedPath(locale, "blog")}
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted hover:text-accent"
+        className="nav-link inline-flex items-center gap-1.5 text-sm font-bold text-muted"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden />
         {t(locale, "blog.backToBlog")}
@@ -83,7 +83,7 @@ export default async function PostPage({
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
             {post.tags.join(" · ")}
           </p>
-          <h1 className="mt-4 font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-5xl">
+          <h1 className="heading-gradient mt-4 font-serif text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">
             {post.title}
           </h1>
           <p className="mt-5 text-lg leading-8 text-muted">{post.excerpt}</p>

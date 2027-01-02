@@ -42,7 +42,7 @@ export default async function PrivacyPage({
   return (
     <PageShell locale={locale} path={localizedPath(locale, "privacy")}>
       <header className="max-w-3xl">
-        <h1 className="font-serif text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+        <h1 className="heading-gradient font-serif text-4xl font-extrabold tracking-tight sm:text-5xl">
           {t(locale, "privacy.title")}
         </h1>
         <p className="mt-4 text-lg leading-8 text-muted">{t(locale, "privacy.intro")}</p>
@@ -50,7 +50,7 @@ export default async function PrivacyPage({
       <div className="mt-10 max-w-3xl space-y-8">
         {sections.map(([id, titleKey, textKey]) => (
           <section key={id} className="border-t border-line pt-6">
-            <h2 className="font-serif text-2xl font-semibold tracking-tight text-ink">
+            <h2 className="font-serif text-2xl font-bold tracking-tight text-ink">
               {t(locale, `privacy.${titleKey}`)}
             </h2>
             <p className="mt-3 text-base leading-8 text-muted">{t(locale, `privacy.${textKey}`)}</p>

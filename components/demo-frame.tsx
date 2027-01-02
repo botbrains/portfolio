@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ExternalLink, Play } from "lucide-react";
+import { WindowFrame } from "@/components/window-frame";
 
 export function DemoFrame({
   title,
@@ -26,20 +27,15 @@ export function DemoFrame({
   const [loaded, setLoaded] = useState(false);
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-line bg-panel">
+    <WindowFrame title={eyebrow}>
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
-            {eyebrow}
-          </p>
-          <p className="mt-1 text-sm font-semibold text-ink">{title}</p>
-        </div>
+        <p className="text-sm font-bold text-ink">{title}</p>
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setRequested(true)}
             disabled={loaded}
-            className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-bold text-accent-ink transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-default disabled:opacity-80"
+            className="button-gradient inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-extrabold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-default disabled:opacity-80"
             data-track="demo_open"
             data-track-label={title}
           >
@@ -50,7 +46,7 @@ export function DemoFrame({
             href={src}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink transition hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="button-outline inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             data-track="outbound_click"
             data-track-label={`${title} — external`}
           >
@@ -59,7 +55,7 @@ export function DemoFrame({
           </a>
         </div>
       </div>
-      <div className="relative aspect-[16/10] w-full bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0b0e17]">
         {requested ? (
           <iframe
             src={src}
@@ -72,15 +68,16 @@ export function DemoFrame({
           />
         ) : (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-8 text-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-teal-200">
+            <div className="preview-dots pointer-events-none absolute inset-0 opacity-60" aria-hidden />
+            <div className="relative flex h-14 w-14 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-[#4df8ce]">
               <Play className="h-6 w-6" aria-hidden />
             </div>
-            <p className="max-w-md font-serif text-2xl text-white">{title}</p>
-            <p className="max-w-md text-sm leading-6 text-slate-300">{note}</p>
+            <p className="gradient-text-pastel relative max-w-md font-serif text-2xl font-bold">{title}</p>
+            <p className="relative max-w-md text-sm leading-6 text-[#fff9f2]/70">{note}</p>
           </div>
         )}
       </div>
       <p className="border-t border-line px-5 py-3 text-xs leading-5 text-muted">{note}</p>
-    </div>
+    </WindowFrame>
   );
 }

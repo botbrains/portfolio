@@ -9,6 +9,7 @@ import { pageAlternates, ogImageUrl } from "@/lib/seo";
 import { PageShell } from "@/components/page-shell";
 import { DemoFrame } from "@/components/demo-frame";
 import { BreadcrumbsJsonLd, JsonLd } from "@/components/json-ld";
+import { WindowFrame } from "@/components/window-frame";
 import { siteUrl, absoluteUrl } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -92,7 +93,7 @@ export default async function ProjectPage({
 
       <Link
         href={localizedPath(locale, "projects")}
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted hover:text-accent"
+        className="nav-link inline-flex items-center gap-1.5 text-sm font-bold text-muted"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden />
         {t(locale, "projects.backToProjects")}
@@ -101,92 +102,94 @@ export default async function ProjectPage({
       <header className="mt-6 grid gap-10 lg:grid-cols-[1.35fr_0.65fr] lg:items-start">
         <div>
           {project.liveUrlStatus === "archived" ? (
-            <span className="rounded-full border border-line bg-panel px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-muted">
+            <span className="rounded-md border border-line bg-panel px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-muted">
               {t(locale, "projects.archivedBuild")}
             </span>
           ) : project.featured ? (
-            <span className="rounded-full bg-accent/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-accent">
+            <span className="rounded-md bg-accent/15 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-accent">
               {t(locale, "projects.featured")}
             </span>
           ) : null}
-          <h1 className="mt-4 max-w-4xl font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-6xl">
+          <h1 className="heading-gradient mt-4 max-w-4xl font-serif text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">
             {project.title}
           </h1>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-muted">{project.tagline}</p>
         </div>
 
-        <aside className="rounded-3xl border border-line bg-panel p-5">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-            {t(locale, "projects.stack")}
-          </p>
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {project.stack.map((item) => (
-              <span key={item} className="rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-muted">
-                {item}
-              </span>
-            ))}
-          </div>
-          <div className="mt-4 space-y-2.5">
-            {project.liveUrl && project.liveUrlStatus !== "broken" && project.liveUrlStatus !== "archived" ? (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between gap-3 rounded-xl border border-line px-4 py-3 text-sm font-semibold text-ink transition hover:border-accent"
-                data-track="outbound_click"
-                data-track-label={`${project.slug} live`}
-              >
-                {t(locale, "projects.live")}
-                <ExternalLink className="h-4 w-4 text-accent" aria-hidden />
-              </a>
-            ) : null}
-            {project.repoUrl ? (
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between gap-3 rounded-xl border border-line px-4 py-3 text-sm font-semibold text-ink transition hover:border-accent"
-                data-track="outbound_click"
-                data-track-label={`${project.slug} repository`}
-              >
-                {t(locale, "projects.repo")}
-                <Github className="h-4 w-4 text-accent" aria-hidden />
-              </a>
-            ) : null}
-          </div>
-          {project.liveUrlStatus === "archived" ? (
-            <div className="mt-4 rounded-xl border border-line bg-paper p-3 text-xs leading-5 text-muted">
-              {t(locale, "projects.archivedNote")}
+        <aside>
+          <WindowFrame title="project.meta" titleBar="subtle" bodyClassName="p-5">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+              {t(locale, "projects.stack")}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {project.stack.map((item) => (
+                <span key={item} className="rounded-md border border-line px-2 py-1 font-mono text-[11px] text-muted">
+                  {item}
+                </span>
+              ))}
             </div>
-          ) : null}
-          {project.liveUrlStatus === "broken" ? (
-            <div className="mt-4 flex gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs leading-5 text-amber-800 dark:text-amber-200">
-              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-              <span>{t(locale, "projects.liveBroken")}</span>
-            </div>
-          ) : null}
-          {project.github?.lastPushedAt ? (
-            <dl className="mt-4 space-y-1.5 border-t border-line pt-4 text-xs text-muted">
-              <div className="flex justify-between gap-2">
-                <dt>{t(locale, "projects.repoMeta")}</dt>
-                <dd className="font-mono">{project.github.fullName}</dd>
-              </div>
-              <div className="flex justify-between gap-2">
-                <dt>{t(locale, "projects.stars")}</dt>
-                <dd className="font-mono">{project.github.stars}</dd>
-              </div>
-              <div className="flex justify-between gap-2">
-                <dt>{t(locale, "projects.lastPush")}</dt>
-                <dd className="font-mono">{formatDate(project.github.lastPushedAt, locale)}</dd>
-              </div>
-              {project.github.archived ? (
-                <div className="flex justify-between gap-2">
-                  <dt>{t(locale, "projects.archived")}</dt>
-                  <dd className="font-mono">yes</dd>
-                </div>
+            <div className="mt-4 space-y-2.5">
+              {project.liveUrl && project.liveUrlStatus !== "broken" && project.liveUrlStatus !== "archived" ? (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="button-outline flex items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm font-bold"
+                  data-track="outbound_click"
+                  data-track-label={`${project.slug} live`}
+                >
+                  {t(locale, "projects.live")}
+                  <ExternalLink className="h-4 w-4 text-accent" aria-hidden />
+                </a>
               ) : null}
-            </dl>
-          ) : null}
+              {project.repoUrl ? (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="button-outline flex items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm font-bold"
+                  data-track="outbound_click"
+                  data-track-label={`${project.slug} repository`}
+                >
+                  {t(locale, "projects.repo")}
+                  <Github className="h-4 w-4 text-accent" aria-hidden />
+                </a>
+              ) : null}
+            </div>
+            {project.liveUrlStatus === "archived" ? (
+              <div className="mt-4 rounded-xl border border-line bg-paper p-3 text-xs leading-5 text-muted">
+                {t(locale, "projects.archivedNote")}
+              </div>
+            ) : null}
+            {project.liveUrlStatus === "broken" ? (
+              <div className="mt-4 flex gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs leading-5 text-amber-800 dark:text-amber-200">
+                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+                <span>{t(locale, "projects.liveBroken")}</span>
+              </div>
+            ) : null}
+            {project.github?.lastPushedAt ? (
+              <dl className="mt-4 space-y-1.5 border-t border-line pt-4 text-xs text-muted">
+                <div className="flex justify-between gap-2">
+                  <dt>{t(locale, "projects.repoMeta")}</dt>
+                  <dd className="font-mono">{project.github.fullName}</dd>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <dt>{t(locale, "projects.stars")}</dt>
+                  <dd className="font-mono">{project.github.stars}</dd>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <dt>{t(locale, "projects.lastPush")}</dt>
+                  <dd className="font-mono">{formatDate(project.github.lastPushedAt, locale)}</dd>
+                </div>
+                {project.github.archived ? (
+                  <div className="flex justify-between gap-2">
+                    <dt>{t(locale, "projects.archived")}</dt>
+                    <dd className="font-mono">yes</dd>
+                  </div>
+                ) : null}
+              </dl>
+            ) : null}
+          </WindowFrame>
         </aside>
       </header>
 
@@ -204,24 +207,26 @@ export default async function ProjectPage({
           />
         </section>
       ) : project.demoUrl ? (
-        <section className="mt-12 rounded-3xl border border-line bg-panel p-6 sm:p-8" aria-label={t(locale, "projects.demo")}>
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
-            {t(locale, "projects.demo")}
-          </p>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-            {t(locale, "projects.demoLinkNote")}
-          </p>
-          <a
-            href={project.demoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-accent-ink transition hover:opacity-90"
-            data-track="outbound_click"
-            data-track-label={`${project.slug} demo`}
-          >
-            {t(locale, "projects.openDemo")}
-            <ArrowUpRight className="h-4 w-4" aria-hidden />
-          </a>
+        <section className="mt-12" aria-label={t(locale, "projects.demo")}>
+          <WindowFrame title="demo" bodyClassName="p-6 sm:p-8">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
+              {t(locale, "projects.demo")}
+            </p>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
+              {t(locale, "projects.demoLinkNote")}
+            </p>
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="button-gradient mt-5 inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-extrabold"
+              data-track="outbound_click"
+              data-track-label={`${project.slug} demo`}
+            >
+              {t(locale, "projects.openDemo")}
+              <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </a>
+          </WindowFrame>
         </section>
       ) : null}
 
@@ -232,8 +237,8 @@ export default async function ProjectPage({
               key={section.title}
               className={
                 section.accent
-                  ? "rounded-3xl border border-accent/30 bg-accent/5 p-6 sm:p-8"
-                  : "rounded-3xl border border-line bg-panel p-6 sm:p-8"
+                  ? "rounded-2xl border border-accent/40 bg-accent/5 p-6 sm:p-8"
+                  : "panel-card p-6 sm:p-8"
               }
             >
               <h2 className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
@@ -246,14 +251,14 @@ export default async function ProjectPage({
 
         <aside className="space-y-5 lg:sticky lg:top-24">
           {related.length > 0 ? (
-            <div className="rounded-3xl border border-line bg-panel p-5">
+            <WindowFrame title="related.proof" titleBar="subtle" bodyClassName="p-5">
               <h2 className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-muted">
                 {t(locale, "projects.related")}
               </h2>
               <ul className="mt-3 space-y-3">
                 {related.map((item) => (
                   <li key={item.skill} className="text-sm">
-                    <p className="font-semibold text-ink">{item.skill}</p>
+                    <p className="font-bold text-ink">{item.skill}</p>
                     {item.evidence.map((evidence, index) => (
                       <p key={index} className="mt-1 text-xs leading-5 text-muted">
                         {evidence.detail}
@@ -262,7 +267,7 @@ export default async function ProjectPage({
                   </li>
                 ))}
               </ul>
-            </div>
+            </WindowFrame>
           ) : null}
           <p className="text-xs leading-5 text-muted">{t(locale, "projects.sourceNote")}</p>
         </aside>

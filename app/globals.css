@@ -3,24 +3,43 @@
 @tailwind utilities;
 
 :root {
-  --paper: 248 246 241;
-  --ink: 20 24 31;
-  --muted: 86 94 108;
-  --line: 214 210 200;
+  --paper: 255 249 242;
+  --ink: 11 14 23;
+  --muted: 78 86 108;
+  --line: 208 202 222;
   --accent: 13 116 111;
-  --accent-ink: 255 255 255;
-  --panel: 255 253 249;
+  --accent-ink: 255 249 242;
+  --panel: 255 253 248;
+  --grad-a: 13 116 111;
+  --grad-b: 79 70 229;
+  --grad-c: 162 28 175;
+  --grad-d: 146 64 14;
+  --on-grad: 255 249 242;
+  --heading-shadow-color: rgb(11 14 23 / 0.12);
+  --brand-gradient: linear-gradient(
+    100deg,
+    rgb(var(--grad-a)),
+    rgb(var(--grad-b)) 35%,
+    rgb(var(--grad-c)) 70%,
+    rgb(var(--grad-d))
+  );
   color-scheme: light;
 }
 
 .dark {
-  --paper: 12 15 21;
-  --ink: 236 238 242;
-  --muted: 154 164 180;
-  --line: 48 55 68;
-  --accent: 94 234 212;
-  --accent-ink: 8 24 24;
-  --panel: 20 24 33;
+  --paper: 11 14 23;
+  --ink: 255 249 242;
+  --muted: 170 180 200;
+  --line: 54 63 88;
+  --accent: 77 248 206;
+  --accent-ink: 11 14 23;
+  --panel: 17 22 36;
+  --grad-a: 77 248 206;
+  --grad-b: 132 161 253;
+  --grad-c: 227 165 238;
+  --grad-d: 237 230 188;
+  --on-grad: 11 14 23;
+  --heading-shadow-color: rgb(0 0 0 / 0.5);
   color-scheme: dark;
 }
 
@@ -34,6 +53,10 @@ html {
 
 body {
   background-color: rgb(var(--paper));
+  background-image:
+    radial-gradient(circle at 12% -10%, rgb(var(--grad-b) / 0.12), transparent 30rem),
+    radial-gradient(circle at 88% 0%, rgb(var(--grad-c) / 0.1), transparent 26rem);
+  background-attachment: fixed;
   color: rgb(var(--ink));
 }
 
@@ -44,6 +67,123 @@ body {
 :focus-visible {
   outline: 2px solid rgb(var(--accent));
   outline-offset: 3px;
+}
+
+/* Brand surface system: one gradient drives frames, title bars, headings and hovers. */
+.window-frame {
+  background-image: var(--brand-gradient);
+}
+
+.window-card-frame {
+  background-color: rgb(var(--grad-b) / 0.55);
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.window-card-frame:hover,
+.window-card-frame:focus-within,
+.group:hover .window-card-frame,
+.group:focus-within .window-card-frame {
+  background-color: transparent;
+  background-image: var(--brand-gradient);
+}
+
+.window-titlebar {
+  background-image: var(--brand-gradient);
+  color: rgb(var(--on-grad));
+}
+
+.heading-gradient {
+  background-image: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(3px 3px 0 var(--heading-shadow-color));
+}
+
+.gradient-text-pastel {
+  background-image: linear-gradient(100deg, #4df8ce, #84a1fd 35%, #e3a5ee 70%, #ede6bc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.button-gradient {
+  background-image: var(--brand-gradient);
+  color: rgb(var(--on-grad));
+  transition:
+    filter 0.18s ease,
+    transform 0.18s ease;
+}
+
+.button-gradient:hover {
+  filter: brightness(1.06) saturate(1.05);
+}
+
+.button-outline {
+  border: 1px solid rgb(var(--line));
+  background-color: rgb(var(--paper) / 0.65);
+  color: rgb(var(--ink));
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.button-outline:hover {
+  border-color: rgb(var(--accent));
+  background-color: rgb(var(--accent) / 0.08);
+}
+
+.nav-link {
+  padding-bottom: 2px;
+  background-image: var(--brand-gradient);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  transition:
+    color 0.18s ease,
+    background-size 0.22s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: rgb(var(--ink));
+  background-size: 100% 2px;
+}
+
+.dot-field {
+  background-image:
+    radial-gradient(rgb(var(--ink) / 0.16) 1px, transparent 1px),
+    radial-gradient(rgb(var(--grad-c) / 0.35) 1.5px, transparent 1.5px);
+  background-size:
+    26px 26px,
+    78px 78px;
+  background-position:
+    0 0,
+    18px 22px;
+}
+
+.preview-dots {
+  background-image:
+    radial-gradient(rgb(255 249 242 / 0.2) 1px, transparent 1px),
+    radial-gradient(rgb(255 249 242 / 0.1) 1px, transparent 1px);
+  background-size:
+    22px 22px,
+    44px 44px;
+  background-position:
+    0 0,
+    11px 15px;
+}
+
+.panel-card {
+  border: 1px solid rgb(var(--line));
+  background-color: rgb(var(--panel));
+  border-radius: 1rem;
 }
 
 .prose-portfolio {
@@ -59,11 +199,12 @@ body {
 
 .prose-portfolio h2 {
   margin-top: 2.4em;
-  font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  font-family: "Avenir Next", Avenir, Futura, "Century Gothic", "Trebuchet MS",
+    ui-sans-serif, system-ui, sans-serif;
   font-size: 1.85rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 
 .prose-portfolio h3 {
@@ -102,8 +243,10 @@ body {
 .prose-portfolio blockquote {
   border-left: 3px solid rgb(var(--accent));
   padding-left: 1.25rem;
-  font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  font-family: "Avenir Next", Avenir, Futura, "Century Gothic", "Trebuchet MS",
+    ui-sans-serif, system-ui, sans-serif;
   font-size: 1.3rem;
+  font-weight: 500;
   line-height: 1.55;
 }
 
@@ -142,6 +285,7 @@ body {
   }
   body {
     background: white !important;
+    background-image: none !important;
     color: black !important;
   }
   main {

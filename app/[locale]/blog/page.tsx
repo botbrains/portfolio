@@ -7,6 +7,7 @@ import { getPosts } from "@/lib/content";
 import { formatDate, isLocale, localizedPath, readingMinutes, t } from "@/lib/i18n";
 import { pageAlternates, ogImageUrl } from "@/lib/seo";
 import { PageShell } from "@/components/page-shell";
+import { WavyDivider } from "@/components/wavy-divider";
 
 export const dynamic = "force-dynamic";
 
@@ -44,19 +45,20 @@ export default async function BlogPage({
     <PageShell locale={locale} path={localizedPath(locale, "blog")}>
       <header className="flex flex-wrap items-end justify-between gap-6">
         <div className="max-w-3xl">
-          <h1 className="font-serif text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+          <h1 className="heading-gradient font-serif text-4xl font-extrabold tracking-tight sm:text-5xl">
             {t(locale, "blog.title")}
           </h1>
           <p className="mt-4 text-lg leading-8 text-muted">{t(locale, "blog.intro")}</p>
         </div>
         <a
           href="/feed.xml"
-          className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink transition hover:border-accent"
+          className="button-outline inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold"
         >
           <Rss className="h-4 w-4 text-accent" aria-hidden />
           {t(locale, "blog.feed")}
         </a>
       </header>
+      <WavyDivider className="mt-6 opacity-70" />
 
       {posts.length === 0 ? (
         <p className="mt-12 rounded-2xl border border-line bg-panel p-6 text-muted">
@@ -76,8 +78,8 @@ export default async function BlogPage({
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
                   {post.tags.join(" · ")}
                 </p>
-                <h2 className="mt-2 font-serif text-3xl font-semibold leading-tight tracking-tight text-ink">
-                  <Link href={localizedPath(locale, "post", { slug: post.slug })} className="hover:text-accent">
+                <h2 className="mt-2 font-serif text-3xl font-bold leading-tight tracking-tight text-ink">
+                  <Link href={localizedPath(locale, "post", { slug: post.slug })} className="transition hover:text-accent">
                     {post.title}
                   </Link>
                 </h2>

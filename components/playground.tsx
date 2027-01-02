@@ -45,7 +45,8 @@ export function Playground({
           sandbox: "Sandboxed code playground",
         };
   return (
-    <div className="not-prose my-8 overflow-hidden rounded-3xl border border-line bg-panel">
+    <div className="window-frame not-prose my-8 rounded-2xl p-[2px]">
+      <div className="overflow-hidden rounded-[0.875rem] bg-panel">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
         <div>
           <p className="text-sm font-semibold text-ink">{title}</p>
@@ -54,7 +55,7 @@ export function Playground({
         <button
           type="button"
           onClick={run}
-          className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-bold text-accent-ink transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="button-gradient inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-extrabold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           data-track="demo_open"
           data-track-label={title}
         >
@@ -76,7 +77,7 @@ export function Playground({
           className="h-[280px] w-full border-0 bg-[#0f172a]"
         />
       ) : (
-        <div className="flex h-[180px] items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-6 text-center text-sm text-slate-300">
+        <div className="preview-dots relative flex h-[180px] items-center justify-center bg-[#0b0e17] p-6 text-center text-sm text-[#fff9f2]/70">
           {labels.hint}
         </div>
       )}
@@ -88,6 +89,7 @@ export function Playground({
           <code data-language={language}>{resolvedCode}</code>
         </pre>
       </details>
+      </div>
     </div>
   );
 }

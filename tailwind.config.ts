@@ -28,7 +28,16 @@ const config: Config = {
           '"Segoe UI"',
           "sans-serif",
         ],
-        serif: ["ui-serif", "Georgia", "Cambria", '"Times New Roman"', "serif"],
+        serif: [
+          '"Avenir Next"',
+          "Avenir",
+          "Futura",
+          '"Century Gothic"',
+          '"Trebuchet MS"',
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif",
+        ],
         mono: [
           "ui-monospace",
           "SFMono-Regular",

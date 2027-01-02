@@ -88,7 +88,7 @@ export default async function ResumePage({
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
             {profile.location}
           </p>
-          <h1 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+          <h1 className="heading-gradient mt-3 font-serif text-4xl font-extrabold tracking-tight sm:text-5xl">
             {t(locale, "resume.title")}
           </h1>
           <p className="mt-4 max-w-3xl text-lg leading-8 text-muted">{t(locale, "resume.intro")}</p>
@@ -105,14 +105,14 @@ export default async function ResumePage({
         <div className="flex flex-wrap gap-2 lg:justify-end">
           <a
             href={`/api/resume/${locale}`}
-            className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-bold text-accent-ink transition hover:opacity-90"
+            className="button-gradient inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-extrabold"
           >
             <FileText className="h-4 w-4" aria-hidden />
             {t(locale, "resume.downloadPdf", { language: isEs ? "Español" : "English" })}
           </a>
           <a
             href={`/api/skills/export?locale=${locale}`}
-            className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-accent"
+            className="button-outline inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold"
           >
             <Table2 className="h-4 w-4 text-accent" aria-hidden />
             {t(locale, "resume.downloadCsv")}
@@ -141,7 +141,7 @@ export default async function ResumePage({
         </Link>
       </div>
 
-      <section className="mt-12 rounded-3xl border border-line bg-panel p-6 sm:p-8">
+      <section className="panel-card mt-12 p-6 sm:p-8">
         <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-accent">
           {t(locale, "resume.summary")}
         </h2>
@@ -162,7 +162,7 @@ export default async function ResumePage({
         <h2 id="resume-projects" className="font-serif text-3xl font-semibold tracking-tight text-ink">
           {t(locale, "resume.projects")}
         </h2>
-        <div className="mt-6 divide-y divide-line rounded-3xl border border-line bg-panel">
+        <div className="mt-6 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-panel">
           {projects.map((project) => (
             <article key={project.slug} className="p-6">
               <div className="flex flex-wrap items-baseline justify-between gap-3">

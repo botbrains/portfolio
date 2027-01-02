@@ -49,7 +49,7 @@ export function LocaleSwitch({
       href={target}
       hrefLang={other}
       lang={other}
-      className="inline-flex h-9 items-center rounded-full border border-line px-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink transition hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      className="inline-flex h-9 items-center rounded-lg border border-line bg-panel/60 px-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink transition hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       {label}
     </Link>

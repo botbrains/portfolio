@@ -6,6 +6,7 @@ import { isLocale, localizedPath, t } from "@/lib/i18n";
 import { pageAlternates, ogImageUrl } from "@/lib/seo";
 import { PageShell } from "@/components/page-shell";
 import { ProjectCard } from "@/components/project-card";
+import { WavyDivider } from "@/components/wavy-divider";
 
 export const dynamic = "force-dynamic";
 
@@ -43,21 +44,22 @@ export default async function ProjectsPage({
   );
   return (
     <PageShell locale={locale} path={localizedPath(locale, "projects")}>
-      <header className="max-w-3xl">
-        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
+      <header className="mx-auto max-w-3xl text-center">
+        <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-accent">
           {String(projects.length).padStart(2, "0")} {locale === "es" ? "casos" : "case files"}
         </p>
-        <h1 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+        <h1 className="heading-gradient mt-3 font-serif text-4xl font-extrabold tracking-tight sm:text-5xl">
           {t(locale, "projects.title")}
         </h1>
-        <p className="mt-4 text-lg leading-8 text-muted">{t(locale, "projects.intro")}</p>
+        <p className="mx-auto mt-4 max-w-2xl text-lg leading-8 text-muted">{t(locale, "projects.intro")}</p>
+        <WavyDivider className="mx-auto mt-5 max-w-xs opacity-80" />
       </header>
       {projects.length === 0 ? (
-        <p className="mt-12 rounded-2xl border border-line bg-panel p-6 text-muted">
+        <p className="mx-auto mt-12 max-w-xl rounded-2xl border border-line bg-panel p-6 text-center text-muted">
           {t(locale, "projects.noProjects")}
         </p>
       ) : (
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
+        <div className="mt-10 grid gap-6 sm:grid-cols-2">
           {projects.map((project) => (
             <ProjectCard key={project.slug} project={project} locale={locale} featured={project.featured} />
           ))}
