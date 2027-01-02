@@ -107,6 +107,6 @@ The repository is intended to be public as part of the work sample. Review the r
 ## Known constraints
 
 - Spanish and English copy are seeded from the verified resume and supplied AI-training facts. Spanish content should be reviewed by Donovan before publishing.
-- `miner4.vercel.app` is currently offline; the case study links to the repository and shows an offline notice instead of a broken iframe.
+- `miner4.vercel.app` is currently offline; the case study is marked as an archived build, sits below working projects, and links to the repository instead of a broken iframe.
 - The one4.dev embed was verified as framable with no `X-Frame-Options` or `frame-ancestors` block at build time. The admin save check re-tests it; if it starts blocking frames, update the embed or fall back to an external link.
 - No contact-form email delivery, payments, multi-author roles, public AI chatbot, or server-side visitor code execution are included.

@@ -16,22 +16,22 @@ export const profile: ProfileSeed = {
   translations: {
     en: {
       headline:
-        "Technical support specialist, field service technician, software developer, and AI-training contributor.",
+        "Technical Support Specialist who builds software.",
       summary:
-        "Technology professional with 3+ years of enterprise technical support experience at Cengage Group, on-site field service and break/fix experience since 2024, and a B.S. in Computer Information Technology. Top-rated Quality Assurance performer skilled in troubleshooting hardware, Windows and Linux systems, networking, and web applications to root cause; documenting resolutions in JIRA; and escalating defects with clear reproduction steps. Builds and deploys full-stack web applications with Python, TypeScript, React, and Next.js. Recognized for clear client communication, thorough documentation, and calm problem-solving in regulated, mission-critical environments.",
+        "Technical Support Specialist with 3+ years of enterprise support experience at Cengage Group, on-site field service and break/fix work since 2024, and a B.S. in Computer Information Technology. Top-rated QA performer, skilled at troubleshooting hardware, Windows and Linux systems, networking, and web applications to root cause; documenting resolutions in JIRA; and escalating defects with clear reproduction steps. Builds and deploys full-stack web applications with Python, TypeScript, React, and Next.js. Recognized for clear client communication, thorough documentation, and calm problem-solving in regulated, mission-critical environments.",
       availability:
-        "Open to technical support, field service, quality assurance, AI training, and software development roles where support experience and development depth meet.",
+        "Open to technical support engineering, customer-facing engineering, and software development roles where fixing problems and building tools meet.",
       aiSummary:
         "Independent Contractor with Mercor, training specialized computer-use agents on real, specialized actions for Project Odin in an expert domain area.",
       published: true,
     },
     es: {
       headline:
-        "Especialista en soporte técnico, técnico de servicio de campo, desarrollador de software y colaborador en entrenamiento de IA.",
+        "Especialista en soporte técnico que construye software.",
       summary:
-        "Profesional de tecnología con más de 3 años de experiencia en soporte técnico empresarial en Cengage Group, experiencia en servicio de campo y reparación en sitio desde 2024 y una licenciatura en Tecnología de la Información Computacional. Desempeño destacado en control de calidad, con habilidad para diagnosticar hardware, sistemas Windows y Linux, redes y aplicaciones web hasta la causa raíz; documentar soluciones en JIRA y escalar defectos con pasos claros de reproducción. Construye y despliega aplicaciones web full-stack con Python, TypeScript, React y Next.js. Reconocido por una comunicación clara con el cliente, documentación rigurosa y resolución serena de problemas en entornos regulados y de misión crítica.",
+        "Especialista en soporte técnico con más de 3 años de experiencia en soporte empresarial en Cengage Group, experiencia en servicio de campo y reparación en sitio desde 2024 y una licenciatura en Tecnología de la Información Computacional. Desempeño destacado en control de calidad, con habilidad para diagnosticar hardware, sistemas Windows y Linux, redes y aplicaciones web hasta la causa raíz; documentar soluciones en JIRA y escalar defectos con pasos claros de reproducción. Construye y despliega aplicaciones web full-stack con Python, TypeScript, React y Next.js. Reconocido por una comunicación clara con el cliente, documentación rigurosa y resolución serena de problemas en entornos regulados y de misión crítica.",
       availability:
-        "Abierto a roles de soporte técnico, servicio de campo, control de calidad, entrenamiento de IA y desarrollo de software donde se combinen la experiencia de soporte y la profundidad de desarrollo.",
+        "Abierto a roles de soporte técnico, ingeniería orientada al cliente y desarrollo de software donde se combinen la resolución de problemas y la construcción de herramientas.",
       aiSummary:
         "Contratista independiente con Mercor, entrenando agentes especializados de uso de computadora en acciones reales y especializadas para Project Odin en un área de dominio experta.",
       published: true,
@@ -44,7 +44,7 @@ export const experiences: ExperienceSeed[] = [
     key: "one4",
     company: "one4.dev",
     location: "Louisville, KY (Remote)",
-    startDate: "2026",
+    startDate: "2025",
     endDate: null,
     current: true,
     sortOrder: 1,
@@ -117,20 +117,14 @@ export const experiences: ExperienceSeed[] = [
       en: {
         role: "Independent Contractor — AI Training (Project Odin)",
         summary:
-          "Train specialized computer-use agents on real, specialized actions in an expert domain area.",
-        highlights: [
-          "Work as an independent contractor on Project Odin, training AI agents for specialized computer-use workflows.",
-          "Bring domain expertise to real tasks rather than synthetic examples.",
-        ],
+          "Train specialized computer-use agents on real, specialized actions for Project Odin in an expert domain area.",
+        highlights: [],
       },
       es: {
         role: "Contratista independiente — entrenamiento de IA (Project Odin)",
         summary:
-          "Entreno agentes especializados de uso de computadora en acciones reales y especializadas dentro de un área de dominio experta.",
-        highlights: [
-          "Trabajo como contratista independiente en Project Odin, entrenando agentes de IA para flujos especializados de uso de computadora.",
-          "Aporto experiencia de dominio a tareas reales en lugar de ejemplos sintéticos.",
-        ],
+          "Entreno agentes especializados de uso de computadora en acciones reales y especializadas para Project Odin dentro de un área de dominio experta.",
+        highlights: [],
       },
     },
   },
@@ -837,17 +831,17 @@ export const skills: SkillSeed[] = [
 
 export const heroDefaults: Record<"en" | "es", HeroSeed> = {
   en: {
-    headline: "I fix complex technology. Then I build the better version.",
+    headline: "Technical Support Specialist who builds software.",
     subheadline:
-      "Technical support specialist, field service technician, and full-stack developer. I find the root cause, document the fix, and ship software that holds up.",
-    ctaLabel: "See the proof",
+      "3+ years resolving enterprise support issues at Cengage Group, on-site break/fix for kiosks, and production full-stack work with Next.js and Python.",
+    ctaLabel: "View case studies",
     ctaHref: "/projects",
   },
   es: {
-    headline: "Diagnostico tecnología compleja. Después construyo una mejor versión.",
+    headline: "Especialista en soporte técnico que construye software.",
     subheadline:
-      "Especialista en soporte técnico, técnico de servicio de campo y desarrollador full-stack. Encuentro la causa raíz, documento la solución y construyo software que resiste.",
-    ctaLabel: "Ver la evidencia",
+      "Más de 3 años resolviendo incidencias de soporte empresarial en Cengage Group, reparación en sitio de kioscos y desarrollo full-stack en producción con Next.js y Python.",
+    ctaLabel: "Ver casos de estudio",
     ctaHref: "/es/proyectos",
   },
 };
@@ -873,11 +867,11 @@ export const experiments: ExperimentSeed[] = [
       },
       {
         key: "challenger",
-        name: "Support instincts, developer delivery",
-        headline: "Support instincts. Developer delivery.",
+        name: "Root cause first",
+        headline: "I find the root cause. Then I build the fix.",
         subheadline:
-          "Three years of enterprise technical support, field service break/fix, and production full-stack work — plus AI training for computer-use agents.",
-        ctaLabel: "View case studies",
+          "Enterprise support at Cengage Group, on-site kiosk repair with Field Nation, and production Next.js and Python work.",
+        ctaLabel: "See the work",
         weight: 50,
         isControl: false,
       },
@@ -903,11 +897,11 @@ export const experiments: ExperimentSeed[] = [
       },
       {
         key: "challenger",
-        name: "Instinto de soporte, entrega de desarrollo",
-        headline: "Instinto de soporte. Entrega de desarrollo.",
+        name: "Causa raíz primero",
+        headline: "Encuentro la causa raíz. Después construyo la solución.",
         subheadline:
-          "Tres años de soporte técnico empresarial, reparación en servicio de campo y desarrollo full-stack en producción, además de entrenamiento de IA para agentes de uso de computadora.",
-        ctaLabel: "Ver casos de estudio",
+          "Soporte empresarial en Cengage Group, reparación en sitio de kioscos con Field Nation y desarrollo de producción con Next.js y Python.",
+        ctaLabel: "Ver el trabajo",
         weight: 50,
         isControl: false,
       },

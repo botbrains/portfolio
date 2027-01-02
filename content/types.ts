@@ -33,7 +33,7 @@ export interface ProjectSeed {
   demoOrigin: string | null;
   repoUrl: string | null;
   liveUrl: string | null;
-  liveUrlStatus: "ok" | "broken" | "unverified" | null;
+  liveUrlStatus: "ok" | "broken" | "unverified" | "archived" | null;
   githubRepoFullName: string | null;
   translations: Localized<ProjectTranslationSeed>;
 }

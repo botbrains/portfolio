@@ -212,6 +212,7 @@ export function ProjectForm({
                 <option value="ok">Working</option>
                 <option value="broken">Broken / offline</option>
                 <option value="unverified">Unverified</option>
+                <option value="archived">Archived build</option>
               </AdminSelect>
             </AdminField>
             <AdminField label="GitHub repo full name" hint="Optional: owner/repo. Links synced metadata to this project.">

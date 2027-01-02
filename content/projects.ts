@@ -18,7 +18,7 @@ export const projects: ProjectSeed[] = [
       en: {
         title: "one4.dev — regex playground and developer platform",
         tagline:
-          "A production developer platform with a regex cheat sheet, live interactive playground, guides, accounts, and paid AI features.",
+          "A live regex playground and developer platform — built, shipped, and operated by one developer, with real accounts, payments, and tested releases.",
         problem:
           "Developers need to test and understand regular expressions quickly, without installing a desktop tool or bouncing between scattered references and half-working examples.",
         constraints:
@@ -38,7 +38,7 @@ export const projects: ProjectSeed[] = [
       es: {
         title: "one4.dev — playground de regex y plataforma para desarrolladores",
         tagline:
-          "Una plataforma de producción con hoja de referencia de regex, playground interactivo en vivo, guías, cuentas y funciones Pro con IA.",
+          "Un playground de regex en vivo y una plataforma para desarrolladores, construida, lanzada y operada por un solo desarrollador, con cuentas reales, pagos y versiones probadas.",
         problem:
           "Los desarrolladores necesitan probar y entender expresiones regulares con rapidez, sin instalar una aplicación de escritorio ni saltar entre referencias dispersas y ejemplos que apenas funcionan.",
         constraints:
@@ -60,30 +60,30 @@ export const projects: ProjectSeed[] = [
   {
     slug: "miner4",
     status: "published",
-    featured: true,
-    sortOrder: 2,
+    featured: false,
+    sortOrder: 4,
     demoType: "link",
     demoUrl: "https://github.com/botbrains/Miner4",
     demoPosterUrl: null,
     demoOrigin: null,
     repoUrl: "https://github.com/botbrains/Miner4",
-    liveUrl: "https://miner4.vercel.app",
-    liveUrlStatus: "broken",
+    liveUrl: null,
+    liveUrlStatus: "archived",
     githubRepoFullName: "botbrains/Miner4",
     translations: {
       en: {
         title: "Miner4 — hashrate rental marketplace",
         tagline:
-          "A full-stack marketplace with live pricing across algorithms, crypto checkout, automated provisioning, order tracking, and a protected admin dashboard.",
+          "Built a hashrate marketplace that priced, charged, and provisioned orders automatically. Kept as an archived build with its repository and implementation notes.",
         problem:
           "Buying hashrate across different algorithms means comparing live prices, completing payment, and coordinating third-party provisioning without turning every order into manual work.",
         constraints:
           "Payments and provisioning depend on external REST APIs. Pricing must be calculated on the server, webhook signatures must be verified, admin tools need protection, and the whole flow was built by one developer.",
         role: "Designer and full-stack developer.",
         actions:
-          "Built dynamic service packages with live pricing across multiple algorithms using Next.js, TypeScript, Tailwind CSS, and SQLite. Integrated REST APIs for payments and third-party provisioning, with crypto checkout, automated order fulfillment, real-time order tracking, and transactional email. Implemented server-side pricing, webhook signature verification, CSRF protection, and rate limiting, then added a protected admin dashboard and Vitest coverage.",
+          "Built dynamic service packages with live pricing across five algorithms using Next.js, TypeScript, Tailwind CSS, and SQLite. Integrated REST APIs for payments and third-party provisioning, with crypto checkout, automated order fulfillment, real-time order tracking, and transactional email. Implemented server-side pricing, webhook signature verification, CSRF protection, and rate limiting, then added a protected admin dashboard and Vitest coverage.",
         outcome:
-          "A complete marketplace flow from package selection and checkout through provisioning, tracking, and administration. The old Vercel demo URL is currently offline, so this page presents the repository and implementation detail instead of a broken iframe.",
+          "A complete marketplace flow from package selection and checkout through provisioning, tracking, and administration. Archived build: the original demo URL is offline, so the repository and implementation notes remain available here.",
         stack: ["Next.js", "TypeScript", "Tailwind CSS", "SQLite", "REST APIs", "Vitest"],
         seoTitle: "Miner4 case study — full-stack hashrate marketplace",
         seoDescription:
@@ -93,16 +93,16 @@ export const projects: ProjectSeed[] = [
       es: {
         title: "Miner4 — mercado de alquiler de hashrate",
         tagline:
-          "Un mercado full-stack con precios en vivo por algoritmo, pago con criptomonedas, aprovisionamiento automático, seguimiento de pedidos y un panel de administración protegido.",
+          "Construí un mercado de hashrate que calculaba precios, cobraba y aprovisionaba pedidos automáticamente. Se conserva como versión archivada con su repositorio y notas de implementación.",
         problem:
           "Comprar hashrate entre distintos algoritmos exige comparar precios en vivo, completar el pago y coordinar el aprovisionamiento de terceros sin convertir cada pedido en trabajo manual.",
         constraints:
           "Los pagos y el aprovisionamiento dependen de API REST externas. El precio debe calcularse en el servidor, las firmas de los webhooks deben verificarse, el panel de administración necesita protección y todo el flujo lo construyó un solo desarrollador.",
         role: "Diseñador y desarrollador full-stack.",
         actions:
-          "Construí paquetes de servicio dinámicos con precios en vivo para varios algoritmos usando Next.js, TypeScript, Tailwind CSS y SQLite. Integré API REST para pagos y aprovisionamiento de terceros, con pago en criptomonedas, cumplimiento automático de pedidos, seguimiento en tiempo real y correo transaccional. Implementé precios del lado del servidor, verificación de firmas de webhooks, protección CSRF y límites de solicitudes; después añadí un panel de administración protegido y pruebas con Vitest.",
+          "Construí paquetes de servicio dinámicos con precios en vivo para cinco algoritmos usando Next.js, TypeScript, Tailwind CSS y SQLite. Integré API REST para pagos y aprovisionamiento de terceros, con pago en criptomonedas, cumplimiento automático de pedidos, seguimiento en tiempo real y correo transaccional. Implementé precios del lado del servidor, verificación de firmas de webhooks, protección CSRF y límites de solicitudes; después añadí un panel de administración protegido y pruebas con Vitest.",
         outcome:
-          "Un flujo completo de mercado, desde la selección del paquete y el pago hasta el aprovisionamiento, seguimiento y administración. La URL antigua de demostración en Vercel está fuera de línea, así que esta página muestra el repositorio y los detalles de implementación en lugar de un iframe roto.",
+          "Un flujo completo de mercado, desde la selección del paquete y el pago hasta el aprovisionamiento, seguimiento y administración. Versión archivada: la URL original de demostración está fuera de línea, así que el repositorio y las notas de implementación quedan disponibles aquí.",
         stack: ["Next.js", "TypeScript", "Tailwind CSS", "SQLite", "REST APIs", "Vitest"],
         seoTitle: "Caso de estudio de Miner4 — mercado de hashrate",
         seoDescription:
@@ -114,8 +114,8 @@ export const projects: ProjectSeed[] = [
   {
     slug: "portfolio-platform",
     status: "published",
-    featured: true,
-    sortOrder: 3,
+    featured: false,
+    sortOrder: 5,
     demoType: "link",
     demoUrl: "https://portfolio.one4.dev",
     demoPosterUrl: null,
@@ -128,7 +128,7 @@ export const projects: ProjectSeed[] = [
       en: {
         title: "This portfolio — a CMS-backed proof platform",
         tagline:
-          "A bilingual, CMS-backed portfolio with safe click-to-load demos, first-party analytics, recruiter attribution, and a controlled hero experiment.",
+          "Built the bilingual site you are reading on a structured content model, with safe click-to-load demos, first-party analytics, and generated resume PDFs.",
         problem:
           "A portfolio should prove technical depth instead of only listing it. Content has to stay maintainable, pages have to stay fast, and recruiters need a direct path to evidence.",
         constraints:
@@ -147,7 +147,7 @@ export const projects: ProjectSeed[] = [
       es: {
         title: "Este portafolio — una plataforma de prueba con CMS",
         tagline:
-          "Un portafolio bilingüe con CMS, demostraciones seguras que se cargan al hacer clic, analítica propia, atribución para reclutadores y un experimento controlado de portada.",
+          "Construí el sitio bilingüe que estás leyendo sobre un modelo de contenido estructurado, con demostraciones seguras que se cargan al hacer clic, analítica propia y currículums en PDF generados.",
         problem:
           "Un portafolio debe demostrar profundidad técnica, no solo enumerarla. El contenido debe seguir siendo mantenible, las páginas deben seguir siendo rápidas y los reclutadores necesitan una ruta directa a la evidencia.",
         constraints:
@@ -169,7 +169,7 @@ export const projects: ProjectSeed[] = [
     slug: "cat-rave-radio",
     status: "published",
     featured: true,
-    sortOrder: 4,
+    sortOrder: 2,
     demoType: "link",
     demoUrl: null,
     demoPosterUrl: null,
@@ -182,7 +182,7 @@ export const projects: ProjectSeed[] = [
       en: {
         title: "Cat Rave Radio — containerized media service",
         tagline:
-          "A Python media service running in Docker on a home NAS, cataloging 233 DJ sets for a Sonos SMAPI integration and reachable remotely through Tailscale.",
+          "Streams 233 DJ sets to Sonos from a home NAS without opening an inbound port.",
         problem:
           "A large library of DJ sets needed a reliable catalog and a way to play through Sonos without exposing the home network to the public internet.",
         constraints:
@@ -201,7 +201,7 @@ export const projects: ProjectSeed[] = [
       es: {
         title: "Cat Rave Radio — servicio multimedia en contenedores",
         tagline:
-          "Un servicio multimedia en Python dentro de Docker en un NAS doméstico, con 233 sesiones de DJ catalogadas para una integración Sonos SMAPI y acceso remoto mediante Tailscale.",
+          "Transmite 233 sesiones de DJ a Sonos desde un NAS doméstico sin abrir ningún puerto entrante.",
         problem:
           "Una biblioteca grande de sesiones de DJ necesitaba un catálogo confiable y una forma de reproducirse en Sonos sin exponer la red doméstica a internet.",
         constraints:
@@ -222,8 +222,8 @@ export const projects: ProjectSeed[] = [
   {
     slug: "bitcoin-data-analysis",
     status: "published",
-    featured: false,
-    sortOrder: 5,
+    featured: true,
+    sortOrder: 3,
     demoType: "link",
     demoUrl: "https://github.com/botbrains/bitcoin_data_analysis_project",
     demoPosterUrl: null,
@@ -236,7 +236,7 @@ export const projects: ProjectSeed[] = [
       en: {
         title: "Bitcoin data analysis — network signals in Python",
         tagline:
-          "A Python and Jupyter analysis of Bitcoin price, transaction fees, active addresses, and network difficulty for Code:Louisville.",
+          "Turned four Bitcoin network signals into readable time-series trends.",
         problem:
           "The project needed to turn several public Bitcoin network signals into readable trends instead of a pile of raw observations.",
         constraints:
@@ -255,7 +255,7 @@ export const projects: ProjectSeed[] = [
       es: {
         title: "Análisis de datos de Bitcoin — señales de red en Python",
         tagline:
-          "Un análisis en Python y Jupyter del precio de Bitcoin, comisiones, direcciones activas y dificultad de red para Code:Louisville.",
+          "Convertí cuatro señales de la red de Bitcoin en tendencias legibles de series temporales.",
         problem:
           "El proyecto necesitaba convertir varias señales públicas de la red de Bitcoin en tendencias legibles, en lugar de un montón de observaciones sin procesar.",
         constraints:

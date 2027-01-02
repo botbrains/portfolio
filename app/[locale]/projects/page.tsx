@@ -38,7 +38,9 @@ export default async function ProjectsPage({
   const { locale: raw } = await params;
   if (!isLocale(raw)) notFound();
   const locale: Locale = raw;
-  const projects = await getProjects(locale);
+  const projects = (await getProjects(locale)).filter(
+    (project) => project.slug !== "portfolio-platform",
+  );
   return (
     <PageShell locale={locale} path={localizedPath(locale, "projects")}>
       <header className="max-w-3xl">

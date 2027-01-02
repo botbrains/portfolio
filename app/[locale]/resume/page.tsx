@@ -51,12 +51,15 @@ export default async function ResumePage({
   const { locale: raw } = await params;
   if (!isLocale(raw)) notFound();
   const locale: Locale = raw;
-  const [profile, experiences, projects, skills] = await Promise.all([
+  const [profile, experiences, allProjects, skills] = await Promise.all([
     getProfile(locale),
     getExperiences(locale),
     getProjects(locale),
     getSkills(locale),
   ]);
+  const projects = allProjects.filter(
+    (project) => project.slug !== "portfolio-platform",
+  );
   const education = getEducation(locale);
   const awards = getAwards(locale);
   const isEs = locale === "es";
@@ -143,7 +146,6 @@ export default async function ResumePage({
           {t(locale, "resume.summary")}
         </h2>
         <p className="mt-4 text-base leading-8 text-ink/90">{profile.summary}</p>
-        <p className="mt-4 text-base leading-8 text-ink/90">{profile.aiSummary}</p>
         <p className="mt-4 text-sm leading-6 text-muted">{profile.availability}</p>
       </section>
 
@@ -168,6 +170,11 @@ export default async function ResumePage({
                   <Link href={localizedPath(locale, "project", { slug: project.slug })} className="hover:text-accent">
                     {project.title}
                   </Link>
+                  {project.liveUrlStatus === "archived" ? (
+                    <span className="ml-2 align-middle rounded-full border border-line px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+                      {t(locale, "projects.archivedBuild")}
+                    </span>
+                  ) : null}
                 </h3>
                 <span className="font-mono text-[11px] text-muted">{project.stack.join(" · ")}</span>
               </div>

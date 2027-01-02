@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { headers } from "next/headers";
 import {
   ArrowRight,
   Award,
-  Bot,
+  Code2,
   Download,
   ExternalLink,
+  Mail,
   MapPin,
   ShieldCheck,
   Wrench,
@@ -41,8 +43,8 @@ export async function generateMetadata({
   const profile = await getProfile(locale);
   const title =
     locale === "es"
-      ? "Donovan Roberts — Soporte técnico, servicio de campo y desarrollo"
-      : "Donovan Roberts — Technical Support, Field Service & Software Developer";
+      ? "Donovan Roberts — Especialista en soporte técnico que construye software"
+      : "Donovan Roberts — Technical Support Specialist who builds software";
   const description = profile.summary.slice(0, 180);
   return {
     title: { absolute: title },
@@ -83,7 +85,7 @@ export default async function HomePage({
     experimentKey && variantKey
       ? await getHeroVariant(locale, experimentKey, variantKey)
       : heroFallback;
-  const featured = projects.filter((project) => project.featured).slice(0, 4);
+  const featured = projects.filter((project) => project.featured).slice(0, 3);
   const resumeHref = `/api/resume/${locale}`;
   const recruiterHref = localizedPath(locale, "recruiter");
   const isEs = locale === "es";
@@ -109,20 +111,20 @@ export default async function HomePage({
     >
       <JsonLd data={personLd} />
 
-      <section className="relative overflow-hidden rounded-[2rem] border border-line bg-panel px-5 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
+      <section className="relative overflow-hidden rounded-[2rem] border border-line bg-panel px-5 py-8 sm:px-9 sm:py-10 lg:px-12 lg:py-12">
         <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/10 blur-3xl" aria-hidden />
-        <div className="relative grid gap-12 lg:grid-cols-[1.45fr_0.8fr] lg:items-end">
+        <div className="relative grid gap-8 lg:grid-cols-[1.45fr_0.8fr] lg:items-end">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent">
               {t(locale, "home.eyebrow")}
             </p>
-            <h1 className="mt-5 max-w-4xl font-serif text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-[4.25rem]">
+            <h1 className="mt-4 max-w-4xl font-serif text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
               {hero.headline}
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
+            <p className="mt-5 max-w-2xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
               {hero.subheadline}
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
                 href={hero.ctaHref}
                 className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-bold text-accent-ink transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
@@ -132,36 +134,53 @@ export default async function HomePage({
                 {hero.ctaLabel}
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
-              <Link
-                href={recruiterHref}
-                className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-5 py-3 text-sm font-semibold text-ink transition hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                data-track="role_track_click"
-                data-track-label="hero recruiter"
-              >
-                {t(locale, "home.secondaryCta")}
-              </Link>
               <a
                 href={resumeHref}
-                className="inline-flex items-center gap-2 rounded-full px-3 py-3 text-sm font-semibold text-muted underline decoration-line underline-offset-4 transition hover:text-ink"
+                className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-5 py-3 text-sm font-semibold text-ink transition hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                data-track="resume_download"
+                data-track-label="hero resume"
               >
                 <Download className="h-4 w-4" aria-hidden />
                 {t(locale, "home.resumeCta")}
               </a>
+              <a
+                href={`mailto:${profile.email}`}
+                className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-5 py-3 text-sm font-semibold text-ink transition hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                data-track="contact_click"
+                data-track-label="hero contact"
+              >
+                <Mail className="h-4 w-4" aria-hidden />
+                {t(locale, "home.contactCta")}
+              </a>
             </div>
-            <p className="mt-5 max-w-xl text-xs leading-5 text-muted">
-              {t(locale, "home.experimentNote")}{" "}
-              <Link href={localizedPath(locale, "privacy")} className="underline underline-offset-2 hover:text-ink">
-                {t(locale, "privacy.title")}
-              </Link>
-            </p>
+            <Link
+              href={recruiterHref}
+              className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-muted underline decoration-line underline-offset-4 transition hover:text-ink"
+              data-track="role_track_click"
+              data-track-label="hero recruiter"
+            >
+              {t(locale, "home.recruiterLink")}
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+            </Link>
           </div>
 
           <aside className="rounded-3xl border border-line bg-paper/80 p-5 backdrop-blur">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-              {isEs ? "Perfil" : "Profile"}
-            </p>
-            <p className="mt-3 text-sm font-semibold leading-6 text-ink">{profile.headline}</p>
-            <dl className="mt-5 space-y-3 text-sm">
+            <div className="flex items-center gap-3">
+              <Image
+                src="/images/botbrains.png"
+                alt="BotBrains mark"
+                width={48}
+                height={48}
+                className="h-12 w-12 rounded-2xl border border-line object-cover"
+              />
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+                  {isEs ? "Perfil" : "Profile"}
+                </p>
+                <p className="mt-1 text-sm font-semibold leading-5 text-ink">{profile.headline}</p>
+              </div>
+            </div>
+            <dl className="mt-4 space-y-3 text-sm">
               <div className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
                 <div>
@@ -189,17 +208,8 @@ export default async function HomePage({
                   </dd>
                 </div>
               </div>
-              <div className="flex items-start gap-2.5">
-                <Bot className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
-                <div>
-                  <dt className="sr-only">AI</dt>
-                  <dd className="text-ink/85">
-                    {isEs ? "Entrenamiento de agentes de uso de computadora" : "Computer-use agent training"}
-                  </dd>
-                </div>
-              </div>
             </dl>
-            <div className="mt-5 flex gap-2 border-t border-line pt-4">
+            <div className="mt-4 flex gap-2 border-t border-line pt-4">
               <a
                 href={profile.github}
                 target="_blank"
@@ -225,7 +235,7 @@ export default async function HomePage({
         </div>
       </section>
 
-      <section className="mt-20" aria-labelledby="proof-heading">
+      <section className="mt-16" aria-labelledby="proof-heading">
         <div className="max-w-3xl">
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
             {t(locale, "home.trackProof")}
@@ -234,11 +244,11 @@ export default async function HomePage({
             {t(locale, "home.proofTitle")}
           </h2>
         </div>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
+        <div className="mt-7 grid gap-4 md:grid-cols-3">
           {[
             { icon: ShieldCheck, title: t(locale, "home.proof1Title"), text: t(locale, "home.proof1Text") },
-            { icon: Wrench, title: t(locale, "home.proof2Title"), text: t(locale, "home.proof2Text") },
-            { icon: Award, title: t(locale, "home.proof3Title"), text: t(locale, "home.proof3Text") },
+            { icon: Code2, title: t(locale, "home.proof2Title"), text: t(locale, "home.proof2Text") },
+            { icon: Wrench, title: t(locale, "home.proof3Title"), text: t(locale, "home.proof3Text") },
           ].map((item) => (
             <div key={item.title} className="rounded-3xl border border-line bg-panel p-6">
               <item.icon className="h-5 w-5 text-accent" aria-hidden />
@@ -249,7 +259,36 @@ export default async function HomePage({
         </div>
       </section>
 
-      <section className="mt-24" aria-labelledby="work-heading">
+      <section className="mt-16 grid gap-8 rounded-[2rem] border border-line bg-panel p-6 sm:p-10 lg:grid-cols-[0.7fr_1.3fr]" aria-labelledby="how-heading">
+        <div>
+          <Image
+            src="/images/botbrains.png"
+            alt="BotBrains mark"
+            width={64}
+            height={64}
+            className="h-16 w-16 rounded-2xl border border-line object-cover"
+          />
+          <h2 id="how-heading" className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink">
+            {t(locale, "home.howIWorkTitle")}
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-muted">{t(locale, "home.howIWorkIntro")}</p>
+        </div>
+        <div>
+          <ol className="space-y-4">
+            {[t(locale, "home.howIWork1"), t(locale, "home.howIWork2"), t(locale, "home.howIWork3")].map((line, index) => (
+              <li key={line} className="flex gap-4 border-t border-line pt-4 first:border-t-0 first:pt-0">
+                <span className="font-mono text-xs font-bold text-accent" aria-hidden>
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <p className="text-base leading-7 text-ink/90">{line}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-5 text-sm leading-6 text-muted">{profile.availability}</p>
+        </div>
+      </section>
+
+      <section className="mt-20" aria-labelledby="work-heading">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
             <h2 id="work-heading" className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
@@ -265,14 +304,14 @@ export default async function HomePage({
             <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>
-        <div className="mt-8 grid gap-5 md:grid-cols-2">
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
           {featured.map((project) => (
             <ProjectCard key={project.slug} project={project} locale={locale} featured />
           ))}
         </div>
       </section>
 
-      <section className="mt-24 grid gap-10 lg:grid-cols-[0.8fr_1.2fr]" aria-labelledby="experience-heading">
+      <section className="mt-20 grid gap-10 lg:grid-cols-[0.8fr_1.2fr]" aria-labelledby="experience-heading">
         <div>
           <h2 id="experience-heading" className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             {t(locale, "home.experience")}
@@ -289,27 +328,7 @@ export default async function HomePage({
         <ExperienceList experiences={experiences} locale={locale} limit={4} />
       </section>
 
-      <section className="mt-24 rounded-[2rem] border border-accent/30 bg-accent/5 p-6 sm:p-10" aria-labelledby="ai-heading">
-        <div className="grid gap-6 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
-          <div>
-            <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-accent text-accent-ink">
-              <Bot className="h-5 w-5" aria-hidden />
-            </div>
-            <h2 id="ai-heading" className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink">
-              {t(locale, "home.aiTraining")}
-            </h2>
-            <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
-              {t(locale, "home.aiTrainingNote")}
-            </p>
-          </div>
-          <div>
-            <p className="text-base leading-8 text-ink/90">{profile.aiSummary}</p>
-            <p className="mt-4 text-sm leading-6 text-muted">{profile.availability}</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="mt-24" aria-labelledby="writing-heading">
+      <section className="mt-20" aria-labelledby="writing-heading">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 id="writing-heading" className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             {t(locale, "home.latestWriting")}
@@ -339,7 +358,7 @@ export default async function HomePage({
         </div>
       </section>
 
-      <section className="mt-24 rounded-[2rem] border border-line bg-ink p-8 text-paper sm:p-12">
+      <section className="mt-20 rounded-[2rem] border border-line bg-ink p-8 text-paper sm:p-12">
         <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
           <div>
             <h2 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">

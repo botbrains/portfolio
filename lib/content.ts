@@ -20,6 +20,7 @@ import type { ProjectSeed, PostSeed } from "@/content/types";
 export interface ProjectView {
   slug: string;
   featured: boolean;
+  sortOrder: number;
   status: string;
   demoType: string | null;
   demoUrl: string | null;
@@ -123,6 +124,7 @@ function mapProjectSeed(project: ProjectSeed, locale: Locale): ProjectView | nul
   return {
     slug: project.slug,
     featured: project.featured,
+    sortOrder: project.sortOrder,
     status: project.status,
     demoType: project.demoType,
     demoUrl: project.demoUrl,
@@ -156,6 +158,7 @@ function mapProjectSeed(project: ProjectSeed, locale: Locale): ProjectView | nul
 function mapProjectRow(row: {
   slug: string;
   featured: boolean;
+  sortOrder: number;
   status: string;
   demoType: string | null;
   demoUrl: string | null;
@@ -190,6 +193,7 @@ function mapProjectRow(row: {
   return {
     slug: row.slug,
     featured: row.featured,
+    sortOrder: row.sortOrder,
     status: row.status,
     demoType: row.demoType,
     demoUrl: row.demoUrl,
@@ -244,7 +248,7 @@ export async function getProjects(locale: Locale): Promise<ProjectView[]> {
   return projectsSeed
     .map((project) => mapProjectSeed(project, locale))
     .filter((value): value is ProjectView => Boolean(value))
-    .sort((a, b) => Number(b.featured) - Number(a.featured));
+    .sort((a, b) => a.sortOrder - b.sortOrder);
 }
 
 export async function getProject(

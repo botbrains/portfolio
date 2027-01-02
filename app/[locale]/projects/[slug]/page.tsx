@@ -74,7 +74,9 @@ export default async function ProjectPage({
     author: { "@type": "Person", name: "Donovan Roberts", url: siteUrl() },
     keywords: project.stack.join(", "),
     ...(project.repoUrl ? { codeRepository: project.repoUrl } : {}),
-    ...(project.liveUrl && project.liveUrlStatus !== "broken" ? { sameAs: [project.liveUrl] } : {}),
+    ...(project.liveUrl && project.liveUrlStatus !== "broken" && project.liveUrlStatus !== "archived"
+      ? { sameAs: [project.liveUrl] }
+      : {}),
   };
 
   return (
@@ -98,7 +100,11 @@ export default async function ProjectPage({
 
       <header className="mt-6 grid gap-10 lg:grid-cols-[1.35fr_0.65fr] lg:items-start">
         <div>
-          {project.featured ? (
+          {project.liveUrlStatus === "archived" ? (
+            <span className="rounded-full border border-line bg-panel px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-muted">
+              {t(locale, "projects.archivedBuild")}
+            </span>
+          ) : project.featured ? (
             <span className="rounded-full bg-accent/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-accent">
               {t(locale, "projects.featured")}
             </span>
@@ -107,21 +113,21 @@ export default async function ProjectPage({
             {project.title}
           </h1>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-muted">{project.tagline}</p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {project.stack.map((item) => (
-              <span key={item} className="rounded-full border border-line bg-panel px-3 py-1 font-mono text-xs text-muted">
-                {item}
-              </span>
-            ))}
-          </div>
         </div>
 
         <aside className="rounded-3xl border border-line bg-panel p-5">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
             {t(locale, "projects.stack")}
           </p>
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {project.stack.map((item) => (
+              <span key={item} className="rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-muted">
+                {item}
+              </span>
+            ))}
+          </div>
           <div className="mt-4 space-y-2.5">
-            {project.liveUrl && project.liveUrlStatus !== "broken" ? (
+            {project.liveUrl && project.liveUrlStatus !== "broken" && project.liveUrlStatus !== "archived" ? (
               <a
                 href={project.liveUrl}
                 target="_blank"
@@ -148,6 +154,11 @@ export default async function ProjectPage({
               </a>
             ) : null}
           </div>
+          {project.liveUrlStatus === "archived" ? (
+            <div className="mt-4 rounded-xl border border-line bg-paper p-3 text-xs leading-5 text-muted">
+              {t(locale, "projects.archivedNote")}
+            </div>
+          ) : null}
           {project.liveUrlStatus === "broken" ? (
             <div className="mt-4 flex gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs leading-5 text-amber-800 dark:text-amber-200">
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />

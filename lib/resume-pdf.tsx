@@ -223,7 +223,6 @@ export function ResumeDocument({
 
         <Section title={l.summary} />
         <Text style={styles.paragraph}>{profile.summary}</Text>
-        <Text style={styles.paragraph}>{profile.aiSummary}</Text>
 
         <Section title={l.experience} />
         {experiences.map((experience) => (
@@ -258,12 +257,15 @@ export function ResumeDocument({
 }
 
 export async function renderResumePdf(locale: Locale): Promise<Uint8Array> {
-  const [profile, experiences, projects, skills] = await Promise.all([
+  const [profile, experiences, allProjects, skills] = await Promise.all([
     getProfile(locale),
     getExperiences(locale),
     getProjects(locale),
     getSkills(locale),
   ]);
+  const projects = allProjects.filter(
+    (project) => project.slug !== "portfolio-platform",
+  );
   const buffer = await renderToBuffer(
     <ResumeDocument
       locale={locale}

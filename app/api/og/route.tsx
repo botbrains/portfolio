@@ -75,7 +75,7 @@ export async function GET(request: Request) {
             color: "rgba(248,246,241,0.6)",
           }}
         >
-          <span>Technical support · Field service · Software development · AI training</span>
+          <span>Technical support · Software development</span>
           <span>portfolio.one4.dev</span>
         </div>
       </div>

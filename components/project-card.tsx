@@ -25,7 +25,11 @@ export function ProjectCard({
             {project.demoType ?? "project"}
           </span>
         )}
-        {project.liveUrlStatus === "broken" ? (
+        {project.liveUrlStatus === "archived" ? (
+          <span className="rounded-full border border-line bg-paper px-2 py-0.5 text-[10px] font-semibold text-muted">
+            {t(locale, "projects.archivedBuild")}
+          </span>
+        ) : project.liveUrlStatus === "broken" ? (
           <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">
             {locale === "es" ? "Sitio fuera de línea" : "Live URL offline"}
           </span>
@@ -39,18 +43,24 @@ export function ProjectCard({
           {project.title}
         </Link>
       </h3>
-      <p className="mt-3 flex-1 text-sm leading-6 text-muted">{project.tagline}</p>
-      <div className="mt-5 flex flex-wrap gap-1.5">
-        {project.stack.slice(0, 4).map((item) => (
-          <span
-            key={item}
-            className="rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-muted"
-          >
-            {item}
+      <div className="mt-3 flex-1 space-y-2.5">
+        <p className="line-clamp-2 text-sm leading-6 text-muted">
+          <span className="mr-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-accent">
+            {t(locale, "projects.problem")}
           </span>
-        ))}
+          {project.problem}
+        </p>
+        <p className="line-clamp-2 text-sm leading-6 text-ink/90">
+          <span className="mr-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-accent">
+            {t(locale, "projects.outcome")}
+          </span>
+          {project.tagline}
+        </p>
       </div>
-      <div className="mt-5 inline-flex items-center gap-1 text-sm font-bold text-accent">
+      <p className="mt-4 font-mono text-[10px] leading-4 text-muted">
+        {t(locale, "projects.stack")}: {project.stack.slice(0, 5).join(" · ")}
+      </p>
+      <div className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-accent">
         {locale === "es" ? "Leer caso de estudio" : "Read case study"}
         <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
       </div>

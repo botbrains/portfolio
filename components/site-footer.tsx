@@ -32,6 +32,12 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <Link href={localizedPath(locale, "privacy")} className="hover:text-ink">
             {t(locale, "footer.privacy")}
           </Link>
+          <Link
+            href={localizedPath(locale, "project", { slug: "portfolio-platform" })}
+            className="hover:text-ink"
+          >
+            {t(locale, "footer.howBuilt")}
+          </Link>
           <a href="https://github.com/botbrains" className="hover:text-ink" target="_blank" rel="noopener noreferrer">
             GitHub
           </a>

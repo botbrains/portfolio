@@ -106,7 +106,7 @@ export function formatDateRange(
   current: boolean,
   locale: Locale,
 ): string {
-  if (!startDate) return locale === "es" ? "Fechas no indicadas" : "Dates not listed";
+  if (!startDate) return "";
   const currentLabel = locale === "es" ? "Presente" : "Present";
   return `${startDate} – ${current ? currentLabel : (endDate ?? "")}`;
 }

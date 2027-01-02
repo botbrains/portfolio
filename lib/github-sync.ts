@@ -30,7 +30,7 @@ export interface GithubRepoSnapshot {
 
 export interface GithubMergeResult {
   repo: GithubRepoSnapshot;
-  liveUrlStatus: "ok" | "broken" | "unverified";
+  liveUrlStatus: "ok" | "broken" | "unverified" | "archived";
   usedHomepage: boolean;
 }
 
@@ -60,9 +60,12 @@ export function mergeGithubMetadata(input: {
   const curatedHasWorkingLiveUrl = Boolean(
     input.curated?.liveUrl && input.curated.liveUrlStatus === "ok",
   );
-  const usedHomepage = Boolean(fetched.homepage && !curatedHasWorkingLiveUrl);
-  let liveUrlStatus: "ok" | "broken" | "unverified" = "unverified";
-  if (curatedHasWorkingLiveUrl) {
+  const curatedArchived = input.curated?.liveUrlStatus === "archived";
+  const usedHomepage = Boolean(fetched.homepage && !curatedHasWorkingLiveUrl && !curatedArchived);
+  let liveUrlStatus: "ok" | "broken" | "unverified" | "archived" = "unverified";
+  if (curatedArchived) {
+    liveUrlStatus = "archived";
+  } else if (curatedHasWorkingLiveUrl) {
     liveUrlStatus = "ok";
   } else if (fetched.homepage) {
     liveUrlStatus = input.homepageStatus;

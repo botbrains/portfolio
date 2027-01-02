@@ -42,18 +42,18 @@ export async function RecruiterView({
       proof: t(locale, "recruiter.trackSupportProof"),
     },
     {
-      id: "field",
-      icon: Wrench,
-      title: t(locale, "recruiter.trackField"),
-      summary: t(locale, "recruiter.trackFieldSummary"),
-      proof: t(locale, "recruiter.trackFieldProof"),
-    },
-    {
       id: "development",
       icon: Code2,
       title: t(locale, "recruiter.trackDevelopment"),
       summary: t(locale, "recruiter.trackDevelopmentSummary"),
       proof: t(locale, "recruiter.trackDevelopmentProof"),
+    },
+    {
+      id: "field",
+      icon: Wrench,
+      title: t(locale, "recruiter.trackField"),
+      summary: t(locale, "recruiter.trackFieldSummary"),
+      proof: t(locale, "recruiter.trackFieldProof"),
     },
     {
       id: "ai",

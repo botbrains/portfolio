@@ -30,7 +30,7 @@ export function ExperienceList({
             className="grid gap-3 border-t border-line pt-6 first:border-t-0 first:pt-0 md:grid-cols-[160px_1fr] md:gap-8"
           >
             <div className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-              <p>{dates}</p>
+              {dates ? <p>{dates}</p> : null}
               {experience.location ? <p className="mt-1 font-normal normal-case tracking-normal">{experience.location}</p> : null}
             </div>
             <div>

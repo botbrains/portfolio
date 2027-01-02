@@ -20,13 +20,13 @@ export async function generateMetadata({
     metadataBase: new URL(siteUrl()),
     title: {
       default: isEs
-        ? "Donovan Roberts — Soporte técnico, servicio de campo y desarrollo de software"
-        : "Donovan Roberts — Technical Support, Field Service & Software Developer",
+        ? "Donovan Roberts — Especialista en soporte técnico que construye software"
+        : "Donovan Roberts — Technical Support Specialist who builds software",
       template: "%s | Donovan Roberts",
     },
     description: isEs
-      ? "Portafolio bilingüe de Donovan Roberts: más de 3 años de soporte técnico empresarial, servicio de campo, desarrollo full-stack y entrenamiento de IA."
-      : "Bilingual portfolio of Donovan Roberts: 3+ years of enterprise technical support, field service, full-stack development, and AI training for computer-use agents.",
+      ? "Portafolio bilingüe de Donovan Roberts: más de 3 años de soporte técnico empresarial, desarrollo full-stack y servicio de campo."
+      : "Bilingual portfolio of Donovan Roberts: 3+ years of enterprise technical support, full-stack development, and field service.",
     applicationName: "Donovan Roberts Portfolio",
     authors: [{ name: "Donovan Roberts", url: "https://github.com/botbrains" }],
     creator: "Donovan Roberts",
