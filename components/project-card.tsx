@@ -47,13 +47,13 @@ export function ProjectCard({
         <p className="line-clamp-2 text-sm leading-6 text-muted">
           <span className="mr-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-accent">
             {t(locale, "projects.problem")}
-          </span>
+          </span>{" "}
           {project.problem}
         </p>
         <p className="line-clamp-2 text-sm leading-6 text-ink/90">
           <span className="mr-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-accent">
             {t(locale, "projects.outcome")}
-          </span>
+          </span>{" "}
           {project.tagline}
         </p>
       </div>
